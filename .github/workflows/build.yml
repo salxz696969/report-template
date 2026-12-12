@@ -1,0 +1,30 @@
+name: Build report
+
+# Builds the Docker image and the report with the same scripts you run
+# locally, so a broken Dockerfile, font or Typst error shows up here.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the image and compile the body
+        run: ./scripts/body-run.sh
+
+      - name: Merge (no cover pages in the repo, so the body is copied)
+        run: ./scripts/merge-run.sh --no-build
+
+      - name: Check the PDFs exist
+        run: |
+          test -s out/report-body.pdf
+          test -s out/Internship_Report.pdf
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: report-pdf
+          path: out/*.pdf
