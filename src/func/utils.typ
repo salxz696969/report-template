@@ -1,3 +1,25 @@
+// The grey placeholder lines of the template, e.g.
+// `#placeholder("<< Start your text >>")`. Like in the template they are not
+// indented; replace them with your own paragraphs, which are.
+#let placeholder(body) = par(first-line-indent: 0pt, body)
+
+// LIST OF ABBREVIATIONS in the format of the guideline's sample: two centred
+// columns, no borders, a line under the header. Keep the rows in
+// alphabetical order. Usage:
+//   #abbreviation-table(
+//     [API], [Application Programming Interface],
+//     [IT], [Information Technology],
+//   )
+#let abbreviation-table(..rows) = table(
+  columns: (1fr, 2fr),
+  align: center,
+  stroke: none,
+  inset: (x: 5.4pt, y: 3pt),
+  table.header([*Abbreviation*], [*Explanation*]),
+  table.hline(y: 1, stroke: 0.5pt),
+  ..rows,
+)
+
 // A code listing shown as a figure, with its language in the top-right corner.
 // Usage:
 //   #code-figure(

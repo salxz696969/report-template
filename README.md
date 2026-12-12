@@ -3,12 +3,14 @@
 A [Typst](https://typst.app/) version of the official **CADT / IDT internship
 report template** (Generation 10 guideline, updated 26 April 2026). It has
 the same pages, headings and formatting as the Word template, so you only
-write the content.
+write the content. Out of the box, the PDF matches the Word template's PDF
+export page for page: every heading, placeholder, table-of-contents line and
+page number sits in the same place (within about 0.1 pt).
 
 What is already done for you:
 
-- The full report skeleton in the template's order, with every heading
-  named exactly as in the Word template and `TO FILL` placeholders.
+- The full report skeleton in the template's order, with exactly the
+  template's headings and its `<< Start your text >>` placeholders.
 - The formatting rules from the guideline (see the checklist below).
 - Table of contents, list of figures and list of tables generated
   automatically.
@@ -22,20 +24,22 @@ What is already done for you:
 | Pages | Content | File |
 |---|---|---|
 | Cover (3 pages) | Cover page, Khmer and English authorization pages | Official Word template → `out/report-header.pdf` |
-| I – VIII | Acknowledgment, មូលន័យសង្ខេប, Abstract, Table of Contents, List of Figures, List of Tables, List of Abbreviations | `src/chapters/0_intro.typ` |
-| 1 … | I. INTRODUCTION | `1_introduction.typ` |
-| | II. PRESENTATION OF THE PROJECT | `2_project_definition.typ` |
+| I – VII | Acknowledgment, មូលន័យសង្ខេប, Abstract, Table of Contents, List of Figures, List of Tables, List of Abbreviations | `src/chapters/0_intro.typ` |
+| 1 … | I. INTRODUCTION: 1.1 Presentation of Internship (1.1.1 Objective of Internship, 1.1.2 Duration of Internship), 1.2 Presentation of Organization (1.2.1 General Information of Company, 1.2.2 Service of Company, 1.2.3 Vision and Mission, 1.2.4 Organization Chart, 1.2.5 Address and contact) | `1_introduction.typ` |
+| | II. PRESENTATION OF THE PROJECT: 2.1 General Presentation of Project, 2.2 Problematic, 2.3 Objectives, 2.4 Planning of Project, then the template's sample figure and table | `2_project_definition.typ` |
 | | III. LITERATURE REVIEW | `3_literature.typ` |
 | | IV. PROJECT ANALYSIS AND CONCEPTS | `4_project_analysis.typ` |
 | | V. DETAIL CONCEPT | `5_detail_concept.typ` |
-| | VI. IMPLEMENTATION | `6_implementation.typ` and `6_implementation/` |
+| | VI. IMPLEMENTATION | `6_implementation.typ` |
 | | VII. CONCLUSION | `7_conclusion.typ` |
 | | REFERENCES | `src/references.bib` |
 | | APPENDICES | `x_appendices.typ` |
 
-Each chapter file starts with a comment that repeats the guideline's notes
-for that chapter. The Word template says you can adjust the content, but
-check with your advisor and supervisor before changing headings.
+Chapters III to VII have no sections in the template; add your own with
+`==` and `===`. Each chapter file starts with a comment that repeats the
+guideline's notes for that chapter. The Word template says you can adjust
+the content, but check with your advisor and supervisor before changing
+headings.
 
 ---
 
@@ -84,11 +88,15 @@ background photo and Khmer fonts.
 
 ## Writing the report
 
-- Replace every `TO FILL` text. Write normal paragraphs; the first-line
-  indent is added automatically.
+- Replace every `#placeholder("<< Start your text >>")` line with your
+  paragraphs. Write normal paragraphs; the first-line indent is added
+  automatically (the template's placeholders are not indented, so neither are
+  these).
 - **Figures and tables**: always use `#figure(...)` with a `caption:` and a
   label, then cite it in the text with `@label`. It prints as a bold
-  **Figure 1** or **Table 1**, as the guideline requires.
+  **Figure 1** or **Table 1**, as the guideline requires. Chapter II ends with
+  the template's sample figure and table on their own page; replace them with
+  yours and delete the `#pagebreak()` above them.
 
   ```typ
   #figure(
@@ -99,20 +107,34 @@ background photo and Khmer fonts.
   @project_planning shows the project planning.
   ```
 
-- **Code**: use `#code-figure` from `src/func/utils.typ` (see the chapter VI
-  files). Write folder trees in a ` ```folder ` block.
+- **Code**: use `#code-figure` from `src/func/utils.typ`:
+
+  ````typ
+  #import "../func/utils.typ": code-figure
+
+  #code-figure(
+    [```ts
+    const x = 1
+    ```],
+    caption: [What the code does],
+  ) <my_code>
+  ````
+
+  Write folder trees in a ` ```folder ` block.
 - **References**: add sources to `src/references.bib` and cite them with
   `@key`. They are printed in IEEE style, numbered in the order they are
-  cited. Only cited sources appear.
-- **Abbreviations**: add rows to the table in `0_intro.typ`, in
-  alphabetical order.
+  cited. Only cited sources appear. Delete the placeholder under REFERENCES in
+  `src/report.typ` once you cite something.
+- **Abbreviations**: replace the placeholder in `0_intro.typ` with
+  `#abbreviation-table(...)` (two centred columns without borders, as in the
+  guideline's sample), rows in alphabetical order.
 - **Acknowledgment**: bold the names of the people you thank, e.g.
   `*H.E. Dr. Seng Sopheap*`.
 - **Abstracts**: one paragraph each; the Khmer and English versions must mean
-  the same. Write them last. Keep the Khmer paragraph inside its `#[ … ]`
-  wrapper: it stops justified Khmer lines from starting with a stray space.
-- Images go in `src/media/` (PNG, at least 300 dpi). Replace
-  `placeholder.png`.
+  the same. Write them last. Put the Khmer paragraph inside
+  `#[ #set par(linebreaks: "simple") … ]`: it stops justified Khmer lines
+  from starting with a stray space.
+- Images go in `src/media/` (PNG, at least 300 dpi).
 
 ---
 
@@ -125,16 +147,18 @@ these.
 |---|---|
 | Page | A4, margins 2.54 cm on every side |
 | Text | Times New Roman 12 pt (Khmer: Khmer OS Siemreap 12 pt), justified |
-| Line spacing | 1.5, no extra space before or after paragraphs |
+| Line spacing | Word's own line model: 1.5 lines from the Introduction on, no extra space before or after paragraphs; Khmer lines are taller, as in Word |
 | Indent | First line of every paragraph indented by one tab (0.5 in) |
 | Page numbers | Times New Roman 10 pt, bottom centre; I, II, III … for the front matter, 1, 2, 3 … from the Introduction |
-| Headings | Heading 1 16 pt uppercase with Roman numerals (I. INTRODUCTION); Heading 2 and 3 14 pt (1.1., 1.1.1.); each chapter starts on a new page; content starts directly below the heading |
-| Front-matter pages | Spacing under each heading measured from the Word template (wider on the Acknowledgment, abstracts and lists) |
-| Captions | Times New Roman italic 9 pt, centred, "Figure X: …" below figures and "Table X: …" above tables, same colour for both |
+| Headings | Heading 1 16 pt uppercase with Roman numerals (I. INTRODUCTION); Heading 2 and 3 14 pt (1.1., 1.1.1.) with 8 pt before; the title starts at the 0.5 in tab; each chapter starts on a new page; content starts directly below the heading |
+| Front-matter pages | Line spacing 2.5 on the Acknowledgment, Abstract and lists of figures and tables, 2.0 on the Khmer abstract, as the guideline asks |
+| Captions | Times New Roman italic 9 pt, centred, colour #0E2841 for both, "Figure X: …" below figures and "Table X: …" above tables |
+| Tables | Plain 0.5 pt black grid like Word's "Table Grid", single-spaced cells |
 | Citing figures and tables | **Figure X** and **Table X** in bold |
-| Long tables | Continue on the next page with the header row repeated |
+| Long tables | Continue on the next page (with a `table.header`, the header row repeats) |
 | Lists | A sub-list is never split across pages; it moves to the next page as a whole |
-| Table of contents, lists of figures and tables | Generated; single spacing with 6 pt before each line |
+| Table of contents | Generated; bold, single spacing with 6 pt before each line, dot leaders and page numbers placed like Word's |
+| Lists of figures and tables | Generated; "Figure 1: …" lines, single spacing |
 | References | IEEE style |
 
 The guideline also warns against AI-generated text in the report: write the
@@ -149,9 +173,9 @@ src/
 ├── report.typ        # Entry point: page numbering and chapter order
 ├── references.bib    # Bibliography (IEEE style)
 ├── chapters/         # Report content, one file per chapter
-├── theme/            # Formatting (page, text, headings, captions, spacing)
-├── func/             # Helpers (heading numbering, code-figure)
-└── media/            # Images (replace placeholder.png)
+├── theme/            # Formatting (page, text, headings, captions, spacing, TOC)
+├── func/             # Helpers (heading numbering, placeholder, abbreviation-table, code-figure)
+└── media/            # Images (project-planning.png is the template's sample)
 build.py              # Compile the body and merge the cover pages
 scripts/              # Docker wrappers around build.py
 ```

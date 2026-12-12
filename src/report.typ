@@ -5,7 +5,8 @@
 // Only edit the chapter list between the markers below.
 
 #import "theme/global-theme.typ": main-style
-#import "theme/header-style.typ": centered-unnumbered-header, front-gaps, heading-gap, numbered-header
+#import "theme/header-style.typ": centered-unnumbered-header, numbered-header
+#import "func/utils.typ": placeholder
 
 #show: main-style
 
@@ -35,11 +36,12 @@
 
 #set heading(numbering: none)
 #show: centered-unnumbered-header
-#heading-gap.update(front-gaps.normal)
 
 // IEEE style only: references are numbered [1], [2] … in the order they are
-// first cited. Only cited entries of references.bib are printed.
+// first cited. Only cited entries of references.bib are printed. Delete the
+// placeholder once you cite your first source.
 = REFERENCES
+#placeholder("<< Start your references >>")
 #bibliography("references.bib", style: "ieee", title: none)
 
 #include "chapters/x_appendices.typ"

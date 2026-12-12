@@ -1,13 +1,11 @@
+#import "../func/utils.typ": placeholder
+
 // Show how the project was built: its structure, how to install and
-// configure it, and the main features with short code examples.
+// configure it, and the main features with short code examples (use
+// `code-figure` from func/utils.typ for code). You can add sections, but ask
+// your advisor and supervisor first. For a long chapter, put each section in
+// its own file under a `6_implementation/` folder and `#include` it here.
 
 = IMPLEMENTATION <ch_implementation>
 
-This chapter describes the implementation work completed for the project.
-
-TO FILL — Write a brief introduction describing the focus of the
-implementation work.
-
-#include "6_implementation/0_project_structure.typ"
-#include "6_implementation/1_installation_configuration.typ"
-#include "6_implementation/2_implementation.typ"
+#placeholder("<< Start your text >>")

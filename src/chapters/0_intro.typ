@@ -1,121 +1,70 @@
-#import "../theme/header-style.typ": front-gaps, heading-gap
-#import "../theme/spacing.typ": word-lines
+#import "../theme/spacing.typ": line-spacing
+#import "../theme/outline-style.typ": list-of, table-of-contents
+#import "../func/utils.typ": abbreviation-table, placeholder
 
 // Front matter, numbered I, II, III … in the order of the CADT template:
 // Acknowledgment, មូលន័យសង្ខេប, Abstract, Table of Contents, List of Figures,
-// List of Tables, List of Abbreviations.
-
-// Spacing used by the table of contents and the lists: single line spacing
-// with 6 pt before each line, as in the template.
-#let list-line-gap = word-lines(1.0) + 6pt
+// List of Tables, List of Abbreviations. The `#show: line-spacing.with(…)`
+// line above each heading is the line spacing the guideline asks for on
+// that page; keep it.
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Thank everyone who is part of your achievement, for example
-// H.E. Dr. Seng Sopheap (President of CADT), your advisor, your supervisor,
-// your family and your colleagues. Bold every name you mention, e.g. *Name*.
-#heading-gap.update(front-gaps.wide)
+// Line spacing 2.5. Thank everyone who is part of your achievement, for
+// example H.E. Dr. Seng Sopheap (President of CADT), your advisor, your
+// supervisor, your family and your colleagues. Bold every name you mention,
+// e.g. *Name*. Replace the placeholder with your paragraphs.
+#show: line-spacing.with(2.5)
 = ACKNOWLEDGMENT
 
-TO FILL — Write your acknowledgment. Thank the university leadership,
-your advisor, your company supervisor and everyone who supported you
-during the internship. Bold the names of the people you mention.
+#placeholder("<<Start your text>>")
 
 // ─────────────────────────────────────────────────────────────────────────────
-// ONE paragraph in Khmer (Khmer OS Siemreap 12 pt; English words stay in
-// Times New Roman 12 pt): present the project, its problems and objectives,
-// the solution, and a short conclusion. It must mean the same as the English
-// abstract. Write it last.
-#heading-gap.update(front-gaps.wide)
+// Line spacing 2.0. ONE paragraph in Khmer (Khmer OS Siemreap 12 pt; English
+// words stay in Times New Roman 12 pt): present the project, its problems and
+// objectives, the solution, and a short conclusion. It must mean the same as
+// the English abstract. Write it last.
+//
+// Write the paragraph inside #[ … ] with `#set par(linebreaks: "simple")`:
+// with Typst's default line breaking, justified Khmer text sometimes starts
+// a line with a stray space.
+#show: line-spacing.with(2.0)
 = #text(stroke: 0.03em + black)[មូលន័យសង្ខេប]
 
-// Keep the paragraph inside #[ … ]: with Typst's default line breaking,
-// justified Khmer text sometimes starts a line with a stray space.
-#[
-  #set par(linebreaks: "simple")
-
-  TO FILL — សរសេរមូលន័យសង្ខេបរបស់អ្នកជាភាសាខ្មែរ (មួយកថាខណ្ឌ)។
-]
+#placeholder("<<ចាប់ផ្តើមអត្ថបទរបស់អ្នក>>")
 
 // ─────────────────────────────────────────────────────────────────────────────
-// ONE paragraph in English with the same meaning as the Khmer abstract.
-#heading-gap.update(front-gaps.wide)
+// Line spacing 2.5. ONE paragraph in English with the same meaning as the
+// Khmer abstract: present the project, explain its problems and objectives,
+// the solution, and give a short conclusion.
+#show: line-spacing.with(2.5)
 = ABSTRACT
 
-TO FILL — Write your English abstract here in one paragraph: present the
-project, explain its problems and objectives, the solution, and give a
-short conclusion.
+#placeholder("<<Start your text>>")
 
 // ─────────────────────────────────────────────────────────────────────────────
 // DO NOT EDIT: generated from the headings.
-#heading-gap.update(front-gaps.toc)
+#show: line-spacing.with(1.5)
 = TABLE OF CONTENTS
-#{
-  show link: set text(fill: black)
-  set par(justify: false, first-line-indent: 0pt)
-  set outline.entry(fill: repeat(box(width: 0.265em)[.]))
-
-  show outline.entry: it => block(
-    above: list-line-gap,
-    below: list-line-gap,
-    inset: (left: if it.level == 1 { 0pt } else { 12pt }),
-    text(size: 12pt, weight: "bold", {
-      // Khmer OS Siemreap has no bold face, so thicken Khmer text instead.
-      show regex("[\u{1780}-\u{17FF}]+"): set text(stroke: 0.03em + black)
-      link(
-        it.element.location(),
-        if it.prefix() == none [
-          #it.inner()
-        ] else [
-          #box(width: if it.level == 1 { 0.5in } else { 0.6in })[#it.prefix()]#it.inner()
-        ],
-      )
-    }),
-  )
-  outline(title: none, depth: 3)
-}
+#table-of-contents()
 
 // ─────────────────────────────────────────────────────────────────────────────
 // DO NOT EDIT: generated from the figure captions.
-#heading-gap.update(front-gaps.wide)
+#show: line-spacing.with(2.5)
 = LIST OF FIGURES
-#{
-  set outline.entry(fill: repeat(box(width: 0.265em)[.]))
-  show link: set text(fill: black)
-  set par(justify: false, first-line-indent: 0pt)
-  set text(font: "Times New Roman", size: 12pt, weight: "regular")
-  show outline.entry: it => block(
-    above: list-line-gap,
-    below: list-line-gap,
-    link(it.element.location(), it.indented([#it.prefix():], it.inner())),
-  )
-  outline(target: figure.where(kind: image), title: none)
-}
+#list-of(image)
 
 // ─────────────────────────────────────────────────────────────────────────────
 // DO NOT EDIT: generated from the table captions.
 = LIST OF TABLES
-#{
-  set outline.entry(fill: repeat(box(width: 0.265em)[.]))
-  show link: set text(fill: black)
-  set par(justify: false, first-line-indent: 0pt)
-  set text(font: "Times New Roman", size: 12pt, weight: "regular")
-  show outline.entry: it => block(
-    above: list-line-gap,
-    below: list-line-gap,
-    link(it.element.location(), it.indented([#it.prefix():], it.inner())),
-  )
-  outline(target: figure.where(kind: table), title: none)
-}
+#list-of(table)
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Keep the abbreviations in alphabetical order.
-#heading-gap.update(front-gaps.table)
+// Keep the abbreviations in alphabetical order. Replace the placeholder with
+// the table, for example:
+//   #abbreviation-table(
+//     [API], [Application Programming Interface],
+//     [IT], [Information Technology],
+//   )
 = LIST OF ABBREVIATIONS
-#table(
-  columns: (1fr, 2fr),
-  align: (center, center),
-  table.header([*Abbreviation*], [*Explanation*]),
-  [API], [Application Programming Interface],
-  [IT], [Information Technology],
-  [TO FILL], [TO FILL],
-)
+
+#placeholder("<<Start your list of abbreviations>>")
