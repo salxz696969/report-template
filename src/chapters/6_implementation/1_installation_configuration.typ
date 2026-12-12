@@ -1,7 +1,5 @@
 #import "../../func/utils.typ": code-figure
 
-#pagebreak()
-
 == Installation
 
 TO FILL — Describe the development setup, dependencies, and installation
@@ -11,7 +9,7 @@ TO FILL — Describe the development setup, dependencies, and installation
   [```sh
   TO FILL — Add installation commands here
   ```],
-  caption: [TO FILL],
+  caption: [TO FILL — Installation commands],
 ) <install_code>
 
 

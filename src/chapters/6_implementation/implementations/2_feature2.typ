@@ -1,6 +1,6 @@
 #import "../../../func/utils.typ": code-figure
 
-== Feature 2: TO FILL
+=== Feature 2: TO FILL
 
 TO FILL — Describe the second implementation feature here.
 
@@ -8,7 +8,7 @@ TO FILL — Describe the second implementation feature here.
   [```ts
   // TO FILL — Add code example
   ```],
-  caption: [TO FILL],
+  caption: [TO FILL — Feature 2 code],
 ) <feature2_code>
 
 TO FILL — Explain the implementation and results.

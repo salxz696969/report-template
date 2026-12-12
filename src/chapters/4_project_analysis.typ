@@ -1,8 +1,11 @@
+// Give details of the main features of the project that meet the objectives
+// or solve the problems. Work out the requirements from a case study of the
+// Problematic and Objectives in Chapter II.
+
 = PROJECT ANALYSIS AND CONCEPTS <ch_project_analysis>
 
-This chapter analyzes the main requirements and workflow of the project.
-  The analysis is based on the assigned development tasks, client
-  feedback, and the existing architecture of the project.
+This chapter analyzes the main requirements and workflow of the project,
+based on the problems and objectives described in @ch_project_presentation.
 
 == Requirements Specification
 

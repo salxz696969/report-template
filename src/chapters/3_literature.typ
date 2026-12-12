@@ -1,32 +1,31 @@
+// Describe existing systems or research similar to your project (apps,
+// websites, software, technologies or earlier work), what makes each one
+// stand out, and how your project improves on them. Cite every source in
+// IEEE style, e.g. @typst, to avoid plagiarism.
+
 = LITERATURE REVIEW <ch_literature>
 
-In this section, we will go into more detail about existing systems
-  which have similar
-features to our system. We explore their strengths and limitations
-  compared to our proposed
-system. I also explain why our proposed system is more suitable to fit
-  the required workshop
-workflow.
+This chapter reviews existing systems with features similar to the
+project, compares their strengths and limitations, and explains why the
+proposed system fits the project's needs better.
 
 == Existing System
 
-TO FILL — Research and describe existing systems that provide similar
-  functionality to your application. Include screenshots and a
-  comparison.
+TO FILL — Describe existing systems that offer similar features to your
+project. Add a screenshot of each, as in @existing_system_screenshot.
 
 #figure(
   image("../media/placeholder.png", width: 100%),
-  caption: [TO FILL — Add screenshot of existing system],
+  caption: [TO FILL — Screenshot of an existing system],
 ) <existing_system_screenshot>
 
 == Why Our System
 
-TO FILL — Explain why your proposed system is better suited than
-  existing alternatives.
+TO FILL — Explain why the proposed system suits the project better than the
+existing ones. @comparison_table compares them.
 
 #figure(
   align(center)[
-    #set text(size: 12pt)
     #set table(inset: 8pt)
     #table(
       columns: (10%, 45%, 15%, 30%),
@@ -34,13 +33,12 @@ TO FILL — Explain why your proposed system is better suited than
         table.cell(align: center)[*No*],
         table.cell(align: center)[*Feature*],
         table.cell(align: center)[*System A*],
-        table.cell(align: center)[*Your System*],
+        table.cell(align: center)[*Our System*],
       ),
       [1], [TO FILL], [TO FILL], [TO FILL],
       [2], [TO FILL], [TO FILL], [TO FILL],
       [3], [TO FILL], [TO FILL], [TO FILL],
     )
   ],
-  caption: [TO FILL — Comparison table],
+  caption: [TO FILL — Comparison with existing systems],
 ) <comparison_table>
-

@@ -1,7 +1,10 @@
+// Full configurations, extra screenshots and diagrams of the project can go
+// here.
+
 = APPENDICES <ch_appendices>
 
 TO FILL — Add appendix figures here, such as screenshots of the
-  implemented system.
+implemented system or full configuration files.
 
 #figure(
   image("../media/placeholder.png", width: 100%),

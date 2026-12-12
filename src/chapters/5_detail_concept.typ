@@ -1,79 +1,75 @@
-#import "../func/utils.typ": code-figure, under-construction
+// Describe in detail the technologies used in the project: what each one is,
+// how it works, its architecture, and why it was chosen for this project.
 
 = DETAIL CONCEPT <ch_detail_concept>
 
-This chapter explains the main concepts, architecture, data model, and
-  technologies used in the project. It describes how the frontend,
-  backend, database, and supporting tools work together.
+This chapter explains the main concepts, architecture, data model and
+technologies of the project, and how the parts of the system work together.
 
 == System Overview
 
-TO FILL — Provide a high-level overview of the system: its main parts,
-  how they interact, and the technologies used.
+TO FILL — Give a high-level overview of the system: its main parts, how they
+interact and the technologies used.
 
 == Data Model Design
 
-TO FILL — Describe the database design, main entities, and their
-  relationships.
+TO FILL — Describe the database design, the main entities and their
+relationships, as shown in @er_diagram.
 
 #figure(
   image("../media/placeholder.png", width: 80%),
-  caption: [TO FILL — Add entity-relationship diagram],
+  caption: [TO FILL — Entity-relationship diagram],
 ) <er_diagram>
-
 
 === Entity Overview
 
-TO FILL — List and describe the main database entities and their fields.
+TO FILL — List and describe the main entities and their fields.
 
 == Logical Architecture
 
-TO FILL — Describe the logical architecture: layers (frontend, backend,
-  RBAC, data access, database) and how they communicate.
+TO FILL — Describe the layers of the system and how they communicate, as
+shown in @logical_architecture.
 
 #figure(
   image("../media/placeholder.png", width: 100%),
-  caption: [TO FILL — Add logical architecture diagram],
+  caption: [TO FILL — Logical architecture],
 ) <logical_architecture>
-
 
 == Physical Architecture
 
-TO FILL — Describe where each part of the system runs and how they
-  connect.
+TO FILL — Describe where each part of the system runs and how the parts
+connect, as shown in @physical_architecture.
 
 #figure(
   image("../media/placeholder.png", width: 100%),
-  caption: [TO FILL — Add physical architecture diagram],
+  caption: [TO FILL — Physical architecture],
 ) <physical_architecture>
-
 
 === Deployment Overview
 
-TO FILL — Describe the deployment environment, containers/services, and
-  how they are orchestrated.
+TO FILL — Describe the deployment environment, its services and how they
+are run.
 
 == Tools and Technology Requirements
 
-TO FILL — List and describe the technologies and tools used in the
-  project.
+TO FILL — Introduce the technologies and tools used in the project. For
+each one, explain what it is, how it works and why it was chosen, and cite
+its source (for example @git).
 
 === Common Technologies
 
-TO FILL — Describe common technologies used in both frontend and backend
-  (JWT, REST API, RBAC, TypeScript).
+TO FILL — Describe the technologies shared by every part of the system
+(for example the language, the API style or the authentication method).
 
 === Backend Technologies
 
-TO FILL — Describe backend-specific technologies (NestJS, Prisma, MySQL,
-  Adminer, Jest).
+TO FILL — Describe the backend framework, database and testing tools.
 
 === Frontend Technologies
 
-TO FILL — Describe frontend-specific technologies (React Admin, Material
-  UI).
+TO FILL — Describe the frontend framework and user-interface libraries.
 
 === Development Tools
 
-TO FILL — Describe development tools used (VS Code, CLI tools, Git,
-  Gitea, API testing, diagramming, communication, Docker, WSL, Typst).
+TO FILL — Describe the tools used during development (editor, version
+control, API testing, diagramming, communication, containers).

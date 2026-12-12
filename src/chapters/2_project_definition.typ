@@ -1,38 +1,43 @@
-= PROJECT PRESENTATION AND SCOPE <ch_project_presentation>
+// Give an overview of the project. Explain its problems and objectives
+// clearly: this is one of the most important parts of the report.
+// "Planning of Project" covers the whole internship from start to end and
+// needs a table showing your schedule.
 
-In this chapter, we will describe the project in more detail, including
-  general presentation of the project, problematic, objectives, and
-  project planning.
+= PRESENTATION OF THE PROJECT <ch_project_presentation>
 
-== General Presentation of the Project
+This chapter presents the project: what it is, the problems it addresses,
+its objectives and how the work was planned during the internship.
 
-TO FILL — Describe the project: what it is, its purpose, who it serves,
-  and the main problems it solves.
+== General Presentation of Project
+
+TO FILL — Describe the project: what it is, its purpose, who uses it and
+the main problems it solves.
 
 == Problematic
 
-TO FILL — Describe the main problems or challenges that the project
-  addresses. List each problem with a brief explanation.
+TO FILL — Describe the main problems the project addresses. List each
+problem with a short explanation.
 
 == Objectives
 
-TO FILL — List the objectives of the project. Each objective should
-  respond to the problems identified above.
+TO FILL — List the objectives of the project. Each objective should answer
+one of the problems above.
 
 == Planning of Project
 
-TO FILL — Describe the project planning: how the project was introduced,
-  the workflow, and how tasks were organized throughout the internship.
+TO FILL — Describe how the project was planned from the beginning of the
+internship to the end, and how tasks were organized. @activity_table shows
+the schedule.
 
-== Methodology
+=== Methodology
 
-TO FILL — Describe the development methodology and workflow followed
-  during the internship (e.g., Agile, Kanban, Scrum).
+TO FILL — Describe the development method followed during the internship
+(for example Agile, Scrum or Kanban @kanban_guide).
 
-== Project Timeline
+=== Project Timeline
 
-TO FILL — Provide a project timeline table showing the main phases and
-  weeks of the internship.
+TO FILL — Explain the main phases of the internship shown in
+@activity_table.
 
 #figure(
   align(center)[
@@ -74,7 +79,5 @@ TO FILL — Provide a project timeline table showing the main phases and
       ..task-row([ ], [ ], [ ], [ ], [ ], [ ], [ ], [ ], [ ], [x], [x], [x], [x]),
     )
   ],
-  caption: [TO FILL — Activities timeline],
+  caption: [TO FILL — Project timeline],
 ) <activity_table>
-
-

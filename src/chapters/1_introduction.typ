@@ -1,46 +1,49 @@
+// Describe your internship overall: its duration (3, 4 or 6 months), your
+// workplace, your role or position, your project and your responsibilities.
+// Indent every paragraph (done for you). Ask your advisor and supervisor
+// before changing the headings.
+
 = INTRODUCTION <ch_introduction>
 
 The internship program is a cornerstone of the bachelor's curriculum at the
-*Institute of Digital Technology (IDT)*, *Cambodia Academy of Digital Technology
-*. Designed to bridge the gap between academic learning and professional
-practice, the program places students within real organizations where they can
-contribute to and learn from active projects in their field of study. This
-report documents the work undertaken, the challenges encountered, and the
-knowledge gained throughout the entirety of my first internship period.
+*Institute of Digital Technology (IDT)*, *Cambodia Academy of Digital
+Technology (CADT)*. Designed to bridge the gap between academic learning and
+professional practice, the program places students within real organizations
+where they can contribute to and learn from active projects in their field of
+study. This report documents the work undertaken, the challenges encountered,
+and the knowledge gained throughout my internship.
 
-== Presentation of the Internship
+== Presentation of Internship
 
-TO FILL — Describe your internship details: host company, role, dates,
-  main responsibilities, and location.
+TO FILL — Describe your internship: the host company, your role or
+position, the project you worked on, your responsibilities and where you
+worked.
 
 === Objective of Internship
 
-TO FILL — Describe the primary objectives of the internship as defined
-  by the IDT program guidelines.
+TO FILL — Describe the main objectives of the internship as defined by the
+IDT program.
 
 === Duration of Internship
 
-TO FILL — Provide the start and end dates of the internship, and total
-  duration.
+TO FILL — Give the start and end dates of the internship and its total
+duration (for example, 3 months).
 
-== Presentation of the Company
+== Presentation of Organization
 
-TO FILL — Introduce your internship company. Include general
-  information, services, vision/mission, organizational chart, address,
-  and contact information.
+TO FILL — Introduce the company where you did your internship.
 
-=== General Information of the Company
+=== General Information of Company
 
-TO FILL — Describe the company's background, founding date, location,
-  and core business areas.
+TO FILL — Describe the company's background, founding date, location and
+core business areas.
 
 #figure(
   image("../media/placeholder.png", width: 60%),
-  caption: [TO FILL — Add company logo],
+  caption: [TO FILL — Company logo],
 ) <company_logo>
 
-
-=== Service of the Company
+=== Service of Company
 
 TO FILL — Describe the main services and products the company provides.
 
@@ -48,18 +51,16 @@ TO FILL — Describe the main services and products the company provides.
 
 TO FILL — Describe the company's vision and mission.
 
-=== Organizational Chart
+=== Organization Chart
 
-TO FILL — Describe the organizational structure of the company and where
-  you fit in.
+TO FILL — Describe how the company is organized and where you fit in, as
+shown in @org_chart.
 
 #figure(
   image("../media/placeholder.png", width: 100%),
-  caption: [TO FILL — Add organizational chart],
+  caption: [TO FILL — Organization chart],
 ) <org_chart>
 
+=== Address and contact
 
-=== Address and Contact
-
-TO FILL — Provide the company's address, contact information, and your
-  working location.
+TO FILL — Give the company's address, phone number, email and website.
