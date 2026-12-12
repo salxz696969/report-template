@@ -1,4 +1,5 @@
 final/
+out/
 *.pdf
 ~$*.docx
 __pycache__/

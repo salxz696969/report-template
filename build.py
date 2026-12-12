@@ -1,146 +1,144 @@
 #!/usr/bin/env python3
-"""Build script: compile Typst body, merge header + body into final PDF."""
+"""Build the report.
 
-import subprocess
+    python3 build.py                  compile the body, then merge the cover pages
+    python3 build.py --typst-only     compile the body only
+    python3 build.py --merge-only     merge the cover pages into the last body PDF
+    python3 build.py --watch          recompile the body on every change
+    python3 build.py --watch --merge  recompile and merge on every change
+
+The cover pages (out/report-header.pdf) are the first three pages of the
+official CADT Word template, exported to PDF. See README.md.
+"""
+
+import os
 import shutil
+import subprocess
 import sys
 import time
-import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 SRC_DIR = ROOT / "src"
 BODY_TYP = SRC_DIR / "report.typ"
-BODY_PDF = ROOT / "out" / "report-body.pdf"
-HEADER_PDF = ROOT / "out" / "report-header.pdf"
-OUTPUT_PDF = ROOT / "out" / "Internship_Report.pdf"
-REQUIRED_FONTS = ["Times New Roman", "IPAexGothic", "Khmer OS Siemreap", "Fira Code"]
+OUT_DIR = ROOT / "out"
+BODY_PDF = OUT_DIR / "report-body.pdf"
+HEADER_PDF = OUT_DIR / "report-header.pdf"
+OUTPUT_PDF = OUT_DIR / "Internship_Report.pdf"
+REQUIRED_FONTS = ["Times New Roman", "Khmer OS Siemreap", "Fira Code"]
+WATCHED = (".typ", ".bib", ".png", ".jpg", ".jpeg", ".webp", ".svg")
+
+RED, GREEN, BLUE, CYAN, GREY, RESET = (
+    "\033[91m", "\033[92m", "\033[94m", "\033[96m", "\033[90m", "\033[0m",
+)
+
+
+def typst() -> str:
+    return shutil.which("typst") or str(Path.home() / ".typst" / "bin" / "typst")
 
 
 def check_fonts() -> bool:
-    typst = shutil.which("typst") or str(Path.home() / ".typst" / "bin" / "typst")
-    r = subprocess.run([typst, "fonts"], capture_output=True, text=True)
-    missing = [f for f in REQUIRED_FONTS if f not in r.stdout]
+    listed = subprocess.run([typst(), "fonts"], capture_output=True, text=True).stdout
+    missing = [f for f in REQUIRED_FONTS if f not in listed]
     if missing:
-        print(f"\033[91m✘ Missing fonts:\033[0m {', '.join(missing)}")
+        print(f"{RED}✘ Missing fonts:{RESET} {', '.join(missing)}")
         print("  Rebuild the Docker image:  docker build -t report-typst .")
         return False
     return True
 
 
 def compile_body() -> bool:
-    if not check_fonts():
-        return False
-    print("\033[94m⏳ Compiling Typst...\033[0m")
-    typst = shutil.which("typst") or str(Path.home() / ".typst" / "bin" / "typst")
-    cmd = [typst, "compile", str(BODY_TYP), str(BODY_PDF)]
-    result = subprocess.run(cmd, capture_output=True, text=True)
+    print(f"{BLUE}⏳ Compiling Typst...{RESET}", flush=True)
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    result = subprocess.run(
+        [typst(), "compile", str(BODY_TYP), str(BODY_PDF)],
+        capture_output=True,
+        text=True,
+    )
     font_warnings = [l for l in result.stderr.splitlines() if "unknown font" in l.lower()]
     if font_warnings:
-        print("\033[91m✘ Font fallback detected:\033[0m")
+        print(f"{RED}✘ Font fallback detected:{RESET}")
         for line in font_warnings:
             print(f"  {line.strip()}")
         print("  Rebuild the Docker image:  docker build -t report-typst .")
         return False
-    if result.returncode == 0:
-        print(f"\033[92m✔ Body compiled:\033[0m {BODY_PDF}")
-        return True
-    else:
-        print("\033[91m✘ Compilation failed:\033[0m")
-        for line in result.stderr.splitlines():
-            if "error:" in line or "warning:" in line:
-                print(f"  {line}")
+    if result.returncode != 0:
+        print(f"{RED}✘ Compilation failed:{RESET}")
+        print(result.stderr)
         return False
+    print(f"{GREEN}✔ Body compiled:{RESET} {BODY_PDF}", flush=True)
+    return True
 
 
-def combine_pdfs() -> None:
+def merge() -> None:
     import pikepdf
 
     if not HEADER_PDF.exists():
-        print(f"⚠️  No header PDF found, copying body to output")
+        print(f"⚠️  No {HEADER_PDF.name} found: the final PDF has no cover pages")
         shutil.copy2(BODY_PDF, OUTPUT_PDF)
         return
 
-    print("\033[94m⏳ Merging header + body (pikepdf)...\033[0m")
-
-    header = pikepdf.open(str(HEADER_PDF))
-    body = pikepdf.open(str(BODY_PDF))
-
-    output = pikepdf.Pdf.new()
-
-    for page in header.pages:
-        output.pages.append(page)
-
-    for page in body.pages:
-        output.pages.append(page)
-
-    OUTPUT_PDF.parent.mkdir(parents=True, exist_ok=True)
-    output.save(str(OUTPUT_PDF))
-
-    header.close()
-    body.close()
-    output.close()
-
-    print(f"\033[92m✔ Merged:\033[0m {OUTPUT_PDF}")
+    print(f"{BLUE}⏳ Merging cover pages + body...{RESET}", flush=True)
+    # Insert the cover pages into the body PDF (rather than copying the body
+    # into a new file) so the clickable table of contents keeps working.
+    with pikepdf.open(HEADER_PDF) as header, pikepdf.open(BODY_PDF) as body:
+        for index, page in enumerate(header.pages):
+            body.pages.insert(index, page)
+        body.save(OUTPUT_PDF)
+    print(f"{GREEN}✔ Merged:{RESET} {OUTPUT_PDF}", flush=True)
 
 
-def build_once() -> None:
-    if compile_body():
-        combine_pdfs()
-    print(f"Done: {OUTPUT_PDF}")
+def build(with_merge: bool) -> None:
+    if compile_body() and with_merge:
+        merge()
 
 
-def watch() -> None:
-    if not check_fonts():
-        sys.exit(1)
-    print(f"\033[96m👁  Watching {SRC_DIR} for changes...\033[0m")
-    print("   Press Ctrl+C to stop.\n")
-
-    compile_body()
-
-    def _ext(p: str) -> bool:
-        return p.endswith((".typ", ".bib", ".docx", ".png", ".jpg", ".webp", ".svg"))
-
-    mtimes = {}
-    for root, _, files in os.walk(str(SRC_DIR)):
-        for f in files:
-            if _ext(f):
-                fp = os.path.join(root, f)
+def snapshot() -> dict[str, float]:
+    times = {}
+    for root, _, files in os.walk(SRC_DIR):
+        for name in files:
+            if name.endswith(WATCHED):
+                path = os.path.join(root, name)
                 try:
-                    mtimes[fp] = os.path.getmtime(fp)
+                    times[path] = os.path.getmtime(path)
                 except OSError:
                     pass
+    return times
 
+
+def watch(with_merge: bool) -> None:
+    print(f"{CYAN}👁  Watching {SRC_DIR} for changes... (Ctrl+C to stop){RESET}\n")
+    build(with_merge)
+    seen = snapshot()
     try:
         while True:
             time.sleep(1)
-            changed = False
-            for root, _, files in os.walk(str(SRC_DIR)):
-                for f in files:
-                    if not _ext(f):
-                        continue
-                    fp = os.path.join(root, f)
-                    try:
-                        mt = os.path.getmtime(fp)
-                    except OSError:
-                        continue
-                    if fp not in mtimes or mt != mtimes[fp]:
-                        mtimes[fp] = mt
-                        changed = True
-            if changed:
-                print(f"\033[90m── File changed, recompiling...\033[0m")
-                compile_body()
+            now = snapshot()
+            if now != seen:
+                seen = now
+                print(f"{GREY}── File changed, rebuilding...{RESET}")
+                build(with_merge)
                 print()
     except KeyboardInterrupt:
-        print("\n\033[90mStopped.\033[0m")
+        print(f"\n{GREY}Stopped.{RESET}")
+
+
+def main() -> None:
+    args = set(sys.argv[1:])
+    if "--merge-only" in args:
+        merge()
+        return
+    if not check_fonts():
+        sys.exit(1)
+    if "--watch" in args:
+        watch(with_merge="--merge" in args)
+    elif "--typst-only" in args:
+        if not compile_body():
+            sys.exit(1)
+    else:
+        build(with_merge=True)
+        print(f"Done: {OUTPUT_PDF}")
 
 
 if __name__ == "__main__":
-    if "--watch" in sys.argv:
-        watch()
-    elif "--typst-only" in sys.argv:
-        compile_body()
-    elif "--merge-only" in sys.argv:
-        combine_pdfs()
-    else:
-        build_once()
+    main()

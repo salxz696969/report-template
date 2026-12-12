@@ -1,114 +1,155 @@
-# Internship Report — Base Template
+# CADT Internship Report Template (Typst)
 
-A **base template** for internship reports, written in
-[Typst](https://typst.app/).
+A [Typst](https://typst.app/) version of the official **CADT / IDT internship
+report template** (Generation 10 guideline, updated 26 April 2026). It has
+the same pages, headings and formatting as the Word template, so you only
+write the content.
 
-This template contains:
-- A complete report skeleton with chapter headings preserved
-- `TO FILL` placeholders in every content section (no pre-filled company data)
-- Docker build environment with all required fonts (no local setup needed)
-- A gitignored `final/` reference PDF of the completed report
+What is already done for you:
 
----
-
-## Quick Start (Docker — Recommended)
-
-**Prerequisites:** [Docker](https://docs.docker.com/engine/install/)
-
-```bash
-# Fast: compile the Typst body only (no header merge)
-./scripts/body-run.sh
-
-# Watch for changes, recompile body on save
-./scripts/body-watch.sh
-
-# When ready: merge header + body into the final PDF
-./scripts/merge-run.sh
-```
-
-Output goes to `out/`:
-- `report-body.pdf` — Typst body (from `body-run` / `body-watch`)
-- `Internship_Report.pdf` — Final merged PDF (from `merge-run`)
-
-> **First run** builds the Docker image (installs Typst, fonts, Python).
-> Skip rebuild with `--no-build`:
-> ```bash
-> ./scripts/body-run.sh --no-build
-> ./scripts/body-watch.sh --no-build
-> ```
-
-### Typical workflow
-
-```bash
-# Terminal 1 — watch and recompile body on save
-./scripts/body-watch.sh
-
-# Terminal 2 — when you want the final PDF with header
-./scripts/merge-run.sh --no-build
-```
+- The full report skeleton in the template's order, with every heading
+  named exactly as in the Word template and `TO FILL` placeholders.
+- The formatting rules from the guideline (see the checklist below).
+- Table of contents, list of figures and list of tables generated
+  automatically.
+- A Docker build with every font the report needs, so nothing has to be
+  installed except Docker.
 
 ---
 
-## Available Scripts
+## Report structure
 
-| Script | What it does |
+| Pages | Content | File |
+|---|---|---|
+| Cover (3 pages) | Cover page, Khmer and English authorization pages | Official Word template → `out/report-header.pdf` |
+| I – VIII | Acknowledgment, មូលន័យសង្ខេប, Abstract, Table of Contents, List of Figures, List of Tables, List of Abbreviations | `src/chapters/0_intro.typ` |
+| 1 … | I. INTRODUCTION | `1_introduction.typ` |
+| | II. PRESENTATION OF THE PROJECT | `2_project_definition.typ` |
+| | III. LITERATURE REVIEW | `3_literature.typ` |
+| | IV. PROJECT ANALYSIS AND CONCEPTS | `4_project_analysis.typ` |
+| | V. DETAIL CONCEPT | `5_detail_concept.typ` |
+| | VI. IMPLEMENTATION | `6_implementation.typ` and `6_implementation/` |
+| | VII. CONCLUSION | `7_conclusion.typ` |
+| | REFERENCES | `src/references.bib` |
+| | APPENDICES | `x_appendices.typ` |
+
+Each chapter file starts with a comment that repeats the guideline's notes
+for that chapter. The Word template says you can adjust the content, but
+check with your advisor and supervisor before changing headings.
+
+---
+
+## Quick start (Docker, recommended)
+
+You only need [Docker](https://docs.docker.com/engine/install/). On Windows,
+run the scripts from Git Bash or WSL.
+
+```bash
+./scripts/body-run.sh      # compile the body once  → out/report-body.pdf
+./scripts/body-watch.sh    # recompile the body on every save
+./scripts/merge-run.sh     # body + cover pages     → out/Internship_Report.pdf
+./scripts/merge-watch.sh   # the same, on every save
+```
+
+The first run builds the Docker image (Typst, fonts, Python). Add
+`--no-build` to skip rebuilding it, e.g. `./scripts/body-watch.sh --no-build`.
+
+### Without Docker
+
+Install [Typst 0.15](https://github.com/typst/typst/releases) and the fonts
+**Times New Roman**, **Khmer OS Siemreap** and **Fira Code**, then:
+
+```bash
+typst watch src/report.typ out/report-body.pdf
+```
+
+---
+
+## Cover pages
+
+The three cover pages (cover, Khmer authorization, English authorization)
+come from the official Word template, because they use the CADT logos,
+background photo and Khmer fonts.
+
+1. Open the official template `Internship_Report_Template.docx`.
+2. Fill in the first three pages: project title, company logo, your name
+   (starting with Mr./Ms./Mrs.), supervisor, advisor and presentation date
+   (e.g. June 23, 2025). Leave the "President" box empty.
+3. Delete everything after page 3, then export it as PDF to
+   `out/report-header.pdf`.
+4. Run `./scripts/merge-run.sh`. The cover pages are added in front of the
+   body in `out/Internship_Report.pdf`.
+
+---
+
+## Writing the report
+
+- Replace every `TO FILL` text. Write normal paragraphs; the first-line
+  indent is added automatically.
+- **Figures and tables**: always use `#figure(...)` with a `caption:` and a
+  label, then cite it in the text with `@label`. It prints as a bold
+  **Figure 1** or **Table 1**, as the guideline requires.
+
+  ```typ
+  #figure(
+    image("../media/my-diagram.png", width: 80%),
+    caption: [Project planning],
+  ) <project_planning>
+
+  @project_planning shows the project planning.
+  ```
+
+- **Code**: use `#code-figure` from `src/func/utils.typ` (see the chapter VI
+  files). Write folder trees in a ` ```folder ` block.
+- **References**: add sources to `src/references.bib` and cite them with
+  `@key`. They are printed in IEEE style, numbered in the order they are
+  cited. Only cited sources appear.
+- **Abbreviations**: add rows to the table in `0_intro.typ`, in
+  alphabetical order.
+- **Acknowledgment**: bold the names of the people you thank, e.g.
+  `*H.E. Dr. Seng Sopheap*`.
+- **Abstracts**: one paragraph each; the Khmer and English versions must mean
+  the same. Write them last.
+- Images go in `src/media/` (PNG, at least 300 dpi). Replace
+  `placeholder.png`.
+
+---
+
+## Formatting rules applied
+
+From the guideline and the Word template. You don't need to do anything for
+these.
+
+| Rule | Setting |
 |---|---|
-| `scripts/body-run.sh` | Compile Typst body only (fast) |
-| `scripts/body-watch.sh` | Watch sources, recompile body on every change |
-| `scripts/merge-run.sh` | Compile body + merge header into final PDF |
-| `scripts/merge-watch.sh` | Watch sources, full build (compile + merge) on every change |
+| Page | A4, margins 2.54 cm on every side |
+| Text | Times New Roman 12 pt (Khmer: Khmer OS Siemreap 12 pt), justified |
+| Line spacing | 1.5, no extra space before or after paragraphs |
+| Indent | First line of every paragraph indented by one tab (0.5 in) |
+| Page numbers | Times New Roman 10 pt, bottom centre; I, II, III … for the front matter, 1, 2, 3 … from the Introduction |
+| Headings | Heading 1 16 pt uppercase with Roman numerals (I. INTRODUCTION); Heading 2 and 3 14 pt (1.1., 1.1.1.); each chapter starts on a new page; content starts directly below the heading |
+| Front-matter pages | Spacing under each heading measured from the Word template (wider on the Acknowledgment, abstracts and lists) |
+| Captions | Times New Roman italic 9 pt, centred, "Figure X: …" below figures and "Table X: …" above tables, same colour for both |
+| Citing figures and tables | **Figure X** and **Table X** in bold |
+| Lists | A sub-list is never split across pages; it moves to the next page as a whole |
+| Table of contents, lists of figures and tables | Generated; single spacing with 6 pt before each line |
+| References | IEEE style |
+
+The guideline also warns against AI-generated text in the report: write the
+content yourself and cite every source.
 
 ---
 
-## Filling In the Template
-
-Each chapter file under `src/chapters/` has `TO FILL` markers where you need
-to write your own content. See the per-file table in `AGENTS.md`.
-
-Steps:
-
-1. **Header pages** — Create a `.docx` file with your cover page, project
-   title, advisor, and dates. Convert it to PDF, extract the first 3 pages,
-   and save as `out/report-header.pdf`.
-
-2. **Abstracts** — Edit `0_intro.typ` (Khmer + English abstract sections).
-
-3. **Chapters 1–7** — Replace each `TO FILL` block with your own content.
-   Headings are already set — just fill bodies, figures, and tables.
-
-4. **Appendices** — Add your own screenshots and diagrams (replace `placeholder.png`).
-
----
-
-## Project Structure
+## Project structure
 
 ```
 src/
-├── report.typ              # Entry point — imports all chapters
-├── references.bib          # Bibliography (BibTeX, IEEE style)
-├── theme/                  # Styling (fonts, headers, tables, etc.)
-├── func/                   # Helper utilities (code-figure, numbering)
-├── media/                  # Images & diagrams (replace placeholder.png)
-└── chapters/               # Report content (one file per chapter)
+├── report.typ        # Entry point: page numbering and chapter order
+├── references.bib    # Bibliography (IEEE style)
+├── chapters/         # Report content, one file per chapter
+├── theme/            # Formatting (page, text, headings, captions, spacing)
+├── func/             # Helpers (heading numbering, code-figure)
+└── media/            # Images (replace placeholder.png)
+build.py              # Compile the body and merge the cover pages
+scripts/              # Docker wrappers around build.py
 ```
-
----
-
-## Docker Fonts
-
-The Docker container includes these fonts for zero-host-dependency builds:
-
-| Used in source | Installed font |
-|---|---|
-| Times New Roman | Times New Roman (msttcorefonts) |
-| Yu Gothic | IPAexGothic (IPAex font) |
-| Khmer OS Siemreap | Khmer OS Siemreap |
-| Fira Code | Fira Code |
-
----
-
-## License / Attribution
-
-This template is provided for internship report use. The original report
-content (in `final/`) belongs to its respective authors. Media assets
-(logos, screenshots) are property of their respective owners.

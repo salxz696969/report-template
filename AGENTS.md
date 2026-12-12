@@ -1,148 +1,64 @@
-# Internship Report — Base Template (for LLM agents)
+# Agent guide: CADT internship report template
 
 ## Purpose
 
-This is a **base template** for an internship report written in Typst.
-It contains the structural skeleton of a full report: chapter headings, theme
-files, utility functions, build scripts, and a Docker-based compilation
-environment. All project-specific content has been replaced with `TO FILL`
-placeholders so that agents can fill in the blanks for a new internship.
+A Typst version of the official CADT / IDT internship report template
+(Generation 10 guideline). The headings, page order and formatting must keep
+matching the official Word template and guideline; `README.md` lists the
+rules. Content sections hold `TO FILL` placeholders.
 
-A reference-final copy of the original project lives in `final/` (gitignored,
-not pushed to GitHub).
+## Where things are
 
----
-
-## Directory Structure
-
-```
-base_form_typst/
-├── Dockerfile
-├── build.py
-├── pyproject.toml
-├── AGENTS.md
-├── README.md
-├── .gitignore
-├── .dockerignore
-├── scripts/
-│   ├── body-run.sh          # Compile Typst body only
-│   ├── body-watch.sh        # Watch + recompile body
-│   ├── merge-run.sh         # Compile + merge header
-│   └── merge-watch.sh       # Watch + full build
-├── src/
-│   ├── report.typ        # ** Entry point
-│   ├── references.bib
-│   ├── theme/
-│   ├── func/
-│   ├── media/
-│   └── chapters/
-└── final/                # Completed PDF (gitignored)
-```
-
----
-
-## What Is Pre-Filled
-
-Only structural/utility content is preserved:
-
-- **TOC, LOF, LOT, Abbreviations** — structural code only (DO NOT EDIT blocks)
-- **Theme files** (`global-theme.typ`, `header-style.typ`) — fully functional
-- **Utility functions** (`utils.typ`, `header-numbering.typ`) — fully functional
-- **Bibliography** (`references.bib`) — generic tech references kept (can be added to)
-- **Media** — technology logos and diagram examples preserved (replace with your own)
-- **Build infrastructure** — Dockerfile, build.py, etc.
-
-**No company-specific content is pre-filled.** All company description sections (`1_introduction.typ`) are `TO FILL`.
-
----
-
-## What Is `TO FILL`
-
-Every chapter has `[TO FILL]` placeholders where the original project-specific
-content has been removed. **Sections and headings are preserved** — only paragraph
-bodies, figure content, table rows, and subsection text are blanked.
-
-Locations of `TO FILL` markers:
-
-| File | What to fill |
+| File | What it holds |
 |---|---|
-| `0_intro.typ` | Acknowledgment, Khmer abstract body, English abstract body |
-| `1_introduction.typ` | Entire chapter (internship details, company info, services, org chart, address) |
-| `2_project_definition.typ` | Entire chapter body (project description, problematic, objectives, methodology, timeline) |
-| `3_literature.typ` | Entire chapter body (existing systems, comparison, why our system) |
-| `4_project_analysis.typ` | Entire chapter body (requirements, task breakdown, use cases, activity diagrams) |
-| `5_detail_concept.typ` | Entire chapter body (architecture, data model, technologies) |
-| `6_implementation.typ` + sub-files | Entire chapter body (project structure, installation, configuration, implementation details) |
-| `7_conclusion.typ` | Entire chapter body (results, difficulties, perspectives, lessons learned) |
-| `x_appendices.typ` | All appendix figures |
+| `src/report.typ` | Entry point: page numbering (I, II … then 1, 2 …) and chapter order |
+| `src/chapters/0_intro.typ` | Acknowledgment, Khmer and English abstracts, generated TOC / LOF / LOT, abbreviations table |
+| `src/chapters/1_…` – `7_…`, `x_appendices.typ` | Chapters I–VII and Appendices |
+| `src/theme/global-theme.typ` | Page, text, paragraph, list, caption, table, code and cross-reference styles |
+| `src/theme/header-style.typ` | Numbered chapter headings and centred front-matter headings, with the spacing under each |
+| `src/theme/spacing.typ` | Word-equivalent line spacing (1.5 lines) |
+| `src/func/header-numbering.typ` | Heading numbers: `I.`, `1.1.`, `1.1.1.`, `a.` |
+| `src/func/utils.typ` | `code-figure` for code listings |
+| `src/references.bib` | Bibliography, printed in IEEE style (only cited entries appear) |
+| `build.py`, `scripts/`, `Dockerfile` | Docker build: compile the body, merge the cover pages |
 
----
+## Rules for edits
 
-## Build Commands
+- Keep the heading names and order of the official template:
+  - I. INTRODUCTION: 1.1 Presentation of Internship (1.1.1 Objective of
+    Internship, 1.1.2 Duration of Internship); 1.2 Presentation of
+    Organization (1.2.1 General Information of Company, 1.2.2 Service of
+    Company, 1.2.3 Vision and Mission, 1.2.4 Organization Chart, 1.2.5
+    Address and contact).
+  - II. PRESENTATION OF THE PROJECT: 2.1 General Presentation of Project,
+    2.2 Problematic, 2.3 Objectives, 2.4 Planning of Project.
+  - III. LITERATURE REVIEW, IV. PROJECT ANALYSIS AND CONCEPTS, V. DETAIL
+    CONCEPT, VI. IMPLEMENTATION, VII. CONCLUSION, REFERENCES, APPENDICES.
+- Each chapter file starts with `= TITLE <ch_label>` in uppercase. The guide
+  notes for a chapter go in a `//` comment at the top, never in the output.
+- Every figure and table uses `#figure()` with a `caption:` and a `<label>`,
+  and is cited in the text with `@label`.
+- Do not hard-code spacing in chapters; change the theme files instead.
+- Asset names: lowercase with hyphens (e.g. `admin-usecase.png`); prefer PNG.
+- Generated PDFs are not committed (`out/` and `*.pdf` are gitignored).
 
-All commands are in the `scripts/` folder. Run from repo root.
-
-### Body only (fast — no merge)
-
-```bash
-# One-shot compile
-./scripts/body-run.sh
-
-# Watch sources, recompile on every change (run in its own terminal)
-./scripts/body-watch.sh
-
-# Skip image rebuild
-./scripts/body-run.sh --no-build
-./scripts/body-watch.sh --no-build
-```
-
-Output: `out/report-body.pdf`
-
-### Full build (compile + merge header)
-
-```bash
-# One-shot compile + merge
-./scripts/merge-run.sh
-
-# Watch + full build on every change
-./scripts/merge-watch.sh
-
-# Skip image rebuild
-./scripts/merge-run.sh --no-build
-```
-
-Output: `out/Internship_Report.pdf`
-
-### Manual Typst-only compile
+## Build and check
 
 ```bash
-typst compile src/report.typ out/report-body.pdf
+./scripts/body-run.sh            # Docker: body only → out/report-body.pdf
+./scripts/merge-run.sh           # Docker: body + cover → out/Internship_Report.pdf
+typst compile src/report.typ out/report-body.pdf   # without Docker
 ```
 
----
+To check the layout, render pages to PNG and look at them:
+`typst compile src/report.typ "out/p{0p}.png" --ppi 100`.
+Without Fira Code installed, Typst warns about the code font; the Docker
+image has it.
 
-## Coding Style & Naming Conventions
+## Adding or reordering chapters
 
-- Use concise Typst markup.
-- Keep chapter content in the matching file under `src/chapters/`.
-- Use lowercase, descriptive asset names with hyphens (e.g., `admin-usecase.png`).
-- Prefer PNG for diagrams in the PDF.
-- Avoid committing generated PDFs (`.gitignore` blocks `*.pdf`).
-- For figures, always use `#figure()` with a `caption:` and a `<label>` for cross-references.
-- Each chapter file starts with `= CHAPTER TITLE <ch_label>`.
-
----
-
-## How to Add or Reorder Chapters
-
-1. Create a new file under `src/chapters/`.
-2. Add an `#include "chapters/your-file.typ"` line in `src/report.typ` between the `// ========= Move these files to reorder` markers.
-3. If a chapter has sub-files, create a subdirectory (e.g., `6_implementation/`) and include them from the parent chapter file.
-
----
-
-## The `final/` Reference Report
-
-The `final/` subfolder contains the completed report PDF from the original
-project this template was derived from. **It is gitignored** — it exists
-for layout reference only. Do not edit it.
+1. Create the file under `src/chapters/`.
+2. Add `#include "chapters/your-file.typ"` in `src/report.typ` between the
+   `Move these files to reorder` markers.
+3. For a chapter with sub-files, create a folder (e.g. `6_implementation/`)
+   and include the sub-files from the chapter file.

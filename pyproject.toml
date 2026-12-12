@@ -1,7 +1,7 @@
-[project]
+﻿[project]
 name = "internship-report-template"
 version = "0.1.0"
-description = "Add your description here"
+description = "Build script for the CADT internship report template (Typst)"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = ["pikepdf"]
