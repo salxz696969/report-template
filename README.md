@@ -109,7 +109,8 @@ background photo and Khmer fonts.
 - **Acknowledgment**: bold the names of the people you thank, e.g.
   `*H.E. Dr. Seng Sopheap*`.
 - **Abstracts**: one paragraph each; the Khmer and English versions must mean
-  the same. Write them last.
+  the same. Write them last. Keep the Khmer paragraph inside its `#[ … ]`
+  wrapper: it stops justified Khmer lines from starting with a stray space.
 - Images go in `src/media/` (PNG, at least 300 dpi). Replace
   `placeholder.png`.
 
@@ -131,6 +132,7 @@ these.
 | Front-matter pages | Spacing under each heading measured from the Word template (wider on the Acknowledgment, abstracts and lists) |
 | Captions | Times New Roman italic 9 pt, centred, "Figure X: …" below figures and "Table X: …" above tables, same colour for both |
 | Citing figures and tables | **Figure X** and **Table X** in bold |
+| Long tables | Continue on the next page with the header row repeated |
 | Lists | A sub-list is never split across pages; it moves to the next page as a whole |
 | Table of contents, lists of figures and tables | Generated; single spacing with 6 pt before each line |
 | References | IEEE style |

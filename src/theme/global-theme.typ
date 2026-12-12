@@ -62,6 +62,9 @@
   show figure.caption: set text(size: 9pt, style: "italic")
   show figure.caption: set par(first-line-indent: 0pt, justify: false)
   show figure: set block(above: body-gap + 6pt, below: body-gap + 6pt)
+  // A long table continues on the next page (its header row repeats) instead
+  // of overflowing the page.
+  show figure.where(kind: table): set block(breakable: true)
 
   set table(
     inset: 8pt,

@@ -28,7 +28,13 @@ during the internship. Bold the names of the people you mention.
 #heading-gap.update(front-gaps.wide)
 = #text(stroke: 0.03em + black)[មូលន័យសង្ខេប]
 
-TO FILL — សរសេរមូលន័យសង្ខេបរបស់អ្នកជាភាសាខ្មែរ (មួយកថាខណ្ឌ)។
+// Keep the paragraph inside #[ … ]: with Typst's default line breaking,
+// justified Khmer text sometimes starts a line with a stray space.
+#[
+  #set par(linebreaks: "simple")
+
+  TO FILL — សរសេរមូលន័យសង្ខេបរបស់អ្នកជាភាសាខ្មែរ (មួយកថាខណ្ឌ)។
+]
 
 // ─────────────────────────────────────────────────────────────────────────────
 // ONE paragraph in English with the same meaning as the Khmer abstract.
