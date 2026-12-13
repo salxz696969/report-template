@@ -156,7 +156,7 @@ these.
 | Tables | Plain 0.5 pt black grid like Word's "Table Grid", single-spaced cells |
 | Citing figures and tables | **Figure X** and **Table X** in bold |
 | Long tables | Continue on the next page (with a `table.header`, the header row repeats) |
-| Lists | A sub-list is never split across pages; it moves to the next page as a whole |
+| Lists | Bullets as in the Word template: marker 0.25 in from the margin, text at 0.5 in; sub-lists use "o" at 0.75 in with text at 1.0 in. A sub-list is never split across pages; it moves to the next page as a whole |
 | Table of contents | Generated; bold, single spacing with 6 pt before each line, dot leaders and page numbers placed like Word's |
 | Lists of figures and tables | Generated; "Figure 1: …" lines, single spacing |
 | References | IEEE style |
